@@ -1,2 +1,18 @@
-# robin-notes
-Robin Notes Personal Writhing App
+# Robin Notes · 个人图文笔记
+无需安装依赖。请通过 HTTPS 运行，直接打开 index.html 不能启用离线功能。
+
+## 部署
+- GitHub Pages：将压缩包解压后，把所有文件放入仓库根目录，确保 index.html 与 sw.js 在同一层。进入 Settings → Pages → Deploy from a branch → main → / (root) → Save。访问 Pages 生成的网址。公开仓库切勿上传自己的笔记备份。
+- Cloudflare Pages：上传整个 ZIP 作为静态网站。日后更新请修改 sw.js 第一行的缓存版本号，保留原网址与路径。
+- 本地调试可用 python -m http.server 8000 后打开 http://localhost:8000/ 。
+
+## 使用
+iPhone Safari 打开正式网址 → 共享 → 添加到主屏幕 → 作为网页 App 打开。首次从桌面联网打开，刷新后在设置里查看离线缓存状态。先用示例测试飞行模式再离线使用。
+点击新建，输入标题、正文。在要插图的位置点图片按钮，可一次选多张。照片会转换为最长边 2400 像素以内的 JPEG，请另存原片。用 Aa 改主题、字体、行距、页边距、署名。用眼睛按钮查看最终效果。粗体、小标题、引用和分隔线在编辑时显示 Markdown 标记。
+导出 PNG 或 JPG 后可下载、长按保存或使用设备支持的分享菜单。长文自动分段。需要多图时选 3:4，优先使用 1080。PDF 使用系统打印。HTML 可单独保存图文。
+内容使用当前浏览器的 IndexedDB 保存，无云同步。Safari、主屏幕应用、不同域名和路径可能各有独立存储。请定期从设置导出 JSON 备份到文件，在新设备或新网址上导入。导入会增加副本。删笔记不可撤销。备份包含私人图片和文章，请妥善保管。不要在多个窗口同时修改同一笔记。
+
+## 1.1 字体与图标
+首页使用原图的鸟和书，手机桌面使用完整原图。更新后请关掉旧标签页再进入。不要在没有备份时移除旧版或清理网站数据。
+文章页 → Aa → 文章字体。内置思源黑体及霞鹜文楷的常用字子集，生僻字由系统补齐。微软雅黑、苹方和楷体优先使用设备字体，缺少时分别回退到思源黑体、思源黑体和霞鹜文楷。图片导出会固化渲染结果，HTML 在不同设备上的本机字体可能不同。
+han.woff2 为 Source Han Sans SC Regular 的网页子集，内部名称 RNBookSans，来源 node-source-han-sans-sc 1.1.0-2.001R。kai.woff2 为 LXGW WenKai Regular 网页子集，来源 jiki-fonts 1.0.1。许可见 han-license.txt 与 kai-license.txt。发布时保留两个文件。
